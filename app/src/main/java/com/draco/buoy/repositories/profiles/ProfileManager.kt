@@ -55,7 +55,9 @@ class ProfileManager(context: Context) {
         set(value) = setPref(EXTREME, value)
 
     var current: Profile
-        get() = prefs.getString(CURRENT_PROFILE, null)?.let { Profile.valueOf(it) } ?: Profile.DEFAULT
+        get() = prefs.getString(CURRENT_PROFILE, null)
+            ?.let { runCatching { Profile.valueOf(it) }.getOrDefault(Profile.DEFAULT) }
+            ?: Profile.DEFAULT
         set(value) {
             prefs.edit().putString(CURRENT_PROFILE, value.toString()).apply()
             batterySaverManager.apply(
@@ -69,6 +71,17 @@ class ProfileManager(context: Context) {
                 saveProfilePref = false
             )
         }
+
+    /**
+     * Re-apply the currently selected non-default profile without overwriting saved config.
+     * Returns true if a non-default profile was re-applied, false otherwise.
+     */
+    fun reapply(): Boolean {
+        val profile = current
+        if (profile == Profile.DEFAULT) return false
+        current = profile
+        return true
+    }
 
     fun setConfig(config: BatterySaverConstantsConfig?) {
         when (current) {
