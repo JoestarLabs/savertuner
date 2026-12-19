@@ -6,7 +6,7 @@
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <include domain="sharedpref" path="s1m.savertuner_preferences.xml"/>
+        <include domain="sharedpref" path="com.bl4ckswordsman.savertuner_preferences.xml"/>
         <!--
         The domain can be file, database, sharedpref, external or root.
         Examples:
@@ -29,6 +29,6 @@
     </cloud-backup>
 
     <device-transfer>
-        <include domain="sharedpref" path="s1m.savertuner_preferences.xml"/>
+        <include domain="sharedpref" path="com.bl4ckswordsman.savertuner_preferences.xml"/>
     </device-transfer>
 </data-extraction-rules>

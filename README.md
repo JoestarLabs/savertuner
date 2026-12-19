@@ -42,7 +42,7 @@ Note that this app requires the WRITE_SECURE_SETTINGS permission that can be gra
 The command to grant the permission is:
 
 ```
-adb shell pm grant s1m.savertuner android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant com.bl4ckswordsman.savertuner android.permission.WRITE_SECURE_SETTINGS
 ```
 
 Uninstalling the app will not reset the battery saver configuration. You must set the Default profile to undo all changes before uninstalling.
