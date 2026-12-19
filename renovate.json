@@ -13,17 +13,17 @@
   "packageRules": [
     {
       "description": "Group AndroidX dependency updates",
-      "matchPackagePatterns": [
-        "^androidx\\."
-      ],
-      "groupName": "AndroidX dependencies"
+      "groupName": "AndroidX dependencies",
+      "matchPackageNames": [
+        "/^androidx\\./"
+      ]
     },
     {
       "description": "Group Kotlin and Coroutines updates",
-      "matchPackagePatterns": [
-        "^org\\.jetbrains\\.kotlin"
-      ],
-      "groupName": "Kotlin dependencies"
+      "groupName": "Kotlin dependencies",
+      "matchPackageNames": [
+        "/^org\\.jetbrains\\.kotlin/"
+      ]
     },
     {
       "description": "Group GitHub Actions updates",
@@ -44,10 +44,10 @@
     },
     {
       "description": "Disable automerge until automated unit/instrumented tests exist",
-      "matchPackagePatterns": [
-        ".*"
-      ],
-      "automerge": false
+      "automerge": false,
+      "matchPackageNames": [
+        "/.*/"
+      ]
     }
   ]
 }
