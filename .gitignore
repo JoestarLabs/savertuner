@@ -10,3 +10,10 @@
 .cxx
 app/src/main/res/raw/rom
 *.so
+
+# Release signing artifacts
+*.jks
+*.keystore
+keystore.properties
+*.apk
+

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "schedule": [
+    "before 9am on Monday"
+  ],
+  "prConcurrentLimit": 5,
+  "labels": [
+    "dependencies"
+  ],
+  "packageRules": [
+    {
+      "description": "Group AndroidX dependency updates",
+      "matchPackagePatterns": [
+        "^androidx\\."
+      ],
+      "groupName": "AndroidX dependencies"
+    },
+    {
+      "description": "Group Kotlin and Coroutines updates",
+      "matchPackagePatterns": [
+        "^org\\.jetbrains\\.kotlin"
+      ],
+      "groupName": "Kotlin dependencies"
+    },
+    {
+      "description": "Group GitHub Actions updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "Label major updates separately and keep them out of groups",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": null,
+      "addLabels": [
+        "major-update"
+      ]
+    },
+    {
+      "description": "Disable automerge until automated unit/instrumented tests exist",
+      "matchPackagePatterns": [
+        ".*"
+      ],
+      "automerge": false
+    }
+  ]
+}
