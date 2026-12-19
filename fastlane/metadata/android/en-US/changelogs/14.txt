@@ -1,0 +1,1 @@
+- Re-apply saved Battery Saver profile on boot
