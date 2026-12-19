@@ -12,25 +12,39 @@
   ],
   "packageRules": [
     {
-      "description": "Group AndroidX dependency updates",
-      "matchPackagePatterns": [
-        "^androidx\\."
+      "description": "Group all non-major AndroidX and Material dependency updates",
+      "groupName": "AndroidX & Material dependencies",
+      "matchPackageNames": [
+        "/^androidx\\./",
+        "com.google.android.material:material"
       ],
-      "groupName": "AndroidX dependencies"
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
     },
     {
-      "description": "Group Kotlin and Coroutines updates",
-      "matchPackagePatterns": [
-        "^org\\.jetbrains\\.kotlin"
+      "description": "Group all non-major Kotlin and Coroutines updates",
+      "groupName": "Kotlin dependencies",
+      "matchPackageNames": [
+        "/^org\\.jetbrains\\.kotlin/"
       ],
-      "groupName": "Kotlin dependencies"
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
     },
     {
-      "description": "Group GitHub Actions updates",
-      "matchManagers": [
-        "github-actions"
+      "description": "Group non-major Gradle and AGP updates",
+      "groupName": "Gradle & AGP (non-major)",
+      "matchPackageNames": [
+        "com.android.tools.build:gradle",
+        "gradle"
       ],
-      "groupName": "GitHub Actions"
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
     },
     {
       "description": "Label major updates separately and keep them out of groups",
@@ -43,9 +57,19 @@
       ]
     },
     {
+      "description": "Group all GitHub Actions updates (including major), except JDK",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepNames": [
+        "!java-jdk"
+      ],
+      "groupName": "GitHub Actions"
+    },
+    {
       "description": "Disable automerge until automated unit/instrumented tests exist",
-      "matchPackagePatterns": [
-        ".*"
+      "matchPackageNames": [
+        "/.*/"
       ],
       "automerge": false
     }
